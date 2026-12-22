@@ -22,6 +22,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .site { max-width: 1180px; margin: auto; background: var(--paper); container-type: inline-size; }
 .inner { padding: 0 6%; }
 .sticky-header { position: sticky; top: 0; z-index: 5; background: var(--paper); }
+.sticky-header::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }
 .label, nav, .meta, summary, .contact-links {
   font-family: var(--mono); font-style: italic; letter-spacing: .085em; text-transform: uppercase; font-weight: 500;
 }
