@@ -1,7 +1,10 @@
-#
-# This file contains configuration flags to customize your site
-#
-
+title: Putri van der Linden
+url: "https://computri.github.io"
+baseurl: ""
 collections:
   updates:
     output: true
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

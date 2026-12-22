@@ -1,0 +1,77 @@
+---
+layout: default
+---
+<div class="inner">
+  <section class="hero" id="introduction" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">Putri van der Linden</h1>
+      <div class="dash" aria-hidden="true"></div>
+      <p class="intro">I'm Putri, a machine learning researcher currently working in R&amp;D on data-driven weather forecasting. Prior to this, I pursued a PhD at the University of Amsterdam, where my research focused on geometric deep learning.</p>
+      <div class="contact-links">
+        <a href="mailto:p.a.vanderlinden@uva.nl">Email</a>
+        <a href="https://scholar.google.com/citations?user=j4hwdf4AAAAJ">Google Scholar</a>
+        <a href="https://github.com/computri">GitHub</a>
+        <a href="https://www.linkedin.com/in/putrivanderlinden/">LinkedIn</a>
+        <span class="cv-contact">
+          <a href="mailto:p.a.vanderlinden@uva.nl?subject=CV%20request" aria-describedby="cv-hint">CV</a>
+          <span class="cv-hint" id="cv-hint" role="tooltip">Available upon request</span>
+        </span>
+      </div>
+    </div>
+    <figure class="plate" id="geometry-plate">
+      {% include geometry.html kind="hero" %}
+    </figure>
+  </section>
+  <div class="rule" aria-hidden="true"></div>
+  <section class="research" id="research" aria-labelledby="research-title">
+    <h2 id="research-title"><span>01 / Research interests</span></h2>
+    <div class="tiles">
+      <article class="tile">
+        {% include geometry.html kind="planes" %}
+        <h3>Computer vision</h3>
+        <p>Representation learning and spatially structured data.</p>
+      </article>
+      <article class="tile">
+        {% include geometry.html kind="weather" %}
+        <h3>Weather forecasting</h3>
+        <p>Foundation models, ensemble forecasting and post-processing.</p>
+      </article>
+      <article class="tile">
+        {% include geometry.html kind="distributions" %}
+        <h3>Uncertainty quantification</h3>
+        <p>Probabilistic prediction, calibration and conformal methods.</p>
+      </article>
+      <article class="tile">
+        {% include geometry.html kind="mesh" %}
+        <h3>Geometric deep learning</h3>
+        <p>Symmetry, equivariance and learned inductive biases.</p>
+      </article>
+    </div>
+  </section>
+</div>
+<section class="publications" id="publications" aria-labelledby="publications-title">
+  <h2 id="publications-title">02 / Publications<span class="dash" aria-hidden="true"></span></h2>
+  <div class="papers" tabindex="0" role="region" aria-label="Scrollable publication list">
+    {% for post in site.posts %}{% if post.categories contains 'research' %}
+    <article class="pub" id="publication-{{ post.slug }}">
+      <a class="publication-main" href="{{ post.paper }}">
+        <span class="year">{{ post.date | date: '%Y' }}</span>
+        <div><h3 class="paper-title">{{ post.title }}</h3><div class="meta">{{ post.authors }} · {{ post.display_venue }}</div></div>
+        <span aria-hidden="true">↗</span>
+      </a>
+      {% if post.code %}<div class="publication-resources"><a class="label" href="{{ post.code }}">Code</a></div>{% endif %}
+    </article>
+    {% endif %}{% endfor %}
+  </div>
+</section>
+<div class="inner">
+  <section class="section other-interests" id="about" aria-labelledby="about-title">
+    <h2 id="about-title"><span>03 / About</span></h2>
+    <div class="copy interests-content">
+      <figure class="portrait">
+        <img src="{{ '/images/personal_pic.jpeg' | relative_url }}" alt="Putri van der Linden at a viewpoint overlooking a city and mountains" width="1600" height="1280" loading="lazy" decoding="async">
+      </figure>
+      <p>I enjoy running, painting, reading and watching films, and started learning electric guitar not too long ago. My music taste is fairly eclectic, ranging from Korn and Fleetwood Mac to Japanese city pop. I'm also interested in psychology, particularly individual differences and human nature.</p>
+    </div>
+  </section>
+</div>

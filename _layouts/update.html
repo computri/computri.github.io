@@ -1,3 +1,9 @@
 ---
 layout: default
 ---
+<article class="article-page shell">
+  <a class="label text-link" href="{{ '/' | relative_url }}">← Home</a>
+  <p class="label eyebrow">{{ page.date | date: '%B %Y' }}</p>
+  <h1>{{ page.title }}</h1>
+  {{ content }}
+</article>

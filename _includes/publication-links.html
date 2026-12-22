@@ -1,0 +1,6 @@
+{% assign publication = include.post %}
+{% if publication.paper %}<a class="label text-link" href="{{ publication.paper }}">Paper <span aria-hidden="true">↗</span></a>{% endif %}
+{% if publication.code %}<a class="label text-link" href="{{ publication.code }}">Code <span aria-hidden="true">↗</span></a>{% endif %}
+{% if publication.poster %}<a class="label text-link" href="{{ publication.poster | relative_url }}">Poster <span aria-hidden="true">↗</span></a>{% endif %}
+{% if publication.video %}<a class="label text-link" href="{{ publication.video }}">Video <span aria-hidden="true">↗</span></a>{% endif %}
+{% if publication.slides %}<a class="label text-link" href="{{ publication.slides | relative_url }}">Slides <span aria-hidden="true">↗</span></a>{% endif %}

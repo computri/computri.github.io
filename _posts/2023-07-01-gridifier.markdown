@@ -1,5 +1,6 @@
 ---
 layout: post
+display_venue: "ICML workshop"
 title:  "Learned Gridification for Efficient Point Cloud Processing"
 date:   2023-07-01 23:59:59 +00:00
 # image: /images/traffic4cast.png

@@ -1,151 +1,122 @@
 ---
 ---
-
-// -------------------
-// STYLE FILE
-// -------------------
-
-// -------------------
-// Available fonts
-// "Noto Sans", sans-serif;
-// "Quicksand", sans-serif;
-// "Inconsolata", monospace;
-// "VT323", monospace;
-// -------------------
-
-// Hyperlinks
-a {
-  color: #4d1af3;
-  text-decoration: none;
+:root {
+  --paper: #f3f1eb;
+  --ink: #293234;
+  --accent: #398f89;
+  --aqua: #65b8b0;
+  --pale: #d7eae5;
+  --slate: #4b5355;
+  --line: #a9b0ab;
+  --mono: 'Victor Mono', 'Courier New', monospace;
+  --serif: 'Libre Baskerville', Georgia, serif;
 }
-a:focus,
-a:hover {
-  color: #f07f28;
-  text-decoration: none;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.8 var(--serif); }
+button, a { color: inherit; }
+button, summary { cursor: pointer; }
+a { text-decoration: none; transition: color .2s; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--pale); color: var(--ink); }
+.site { max-width: 1180px; margin: auto; background: var(--paper); container-type: inline-size; }
+.inner { padding: 0 6%; }
+.sticky-header { position: sticky; top: 0; z-index: 5; background: var(--paper); }
+.label, nav, .meta, summary, .contact-links {
+  font-family: var(--mono); font-style: italic; letter-spacing: .085em; text-transform: uppercase; font-weight: 500;
 }
-a {
-  font-family: "Noto Sans", sans-serif;
-  font-size: 13px;
-  font-display: auto;
+.mast { display: flex; justify-content: flex-end; align-items: center; border-bottom: 1px solid var(--ink); padding: 24px 0 15px; min-height: 72px; }
+nav { display: flex; gap: 25px; font-size: 12px; flex-wrap: wrap; }
+nav a:hover, .contact-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 36px; padding: 62px 0 46px; }
+.hero h1 { font: 400 clamp(44px, 6.6cqw, 82px)/.99 'Libre Caslon Display', Georgia, serif; letter-spacing: -.025em; margin: 0 0 24px; }
+.label { font-size: 13px; }
+.hero .label { max-width: 450px; line-height: 1.8; }
+.dash { display: block; width: 48px; height: 4px; background: var(--accent); margin: 24px 0; }
+.intro { max-width: 470px; font-size: 15px; }
+.section.other-interests { display: block; }
+.section.other-interests h2 { margin-bottom: 28px; }
+.interests-content { display: grid; grid-template-columns: .85fr 1.15fr; gap: 36px; align-items: center; }
+.interests-content p { margin: 0; }
+.interests-content .portrait { justify-self: start; }
+.portrait { margin: 0; width: min(100%, 340px); justify-self: end; }
+.portrait img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.cv-contact { position: relative; }
+.cv-hint { position: absolute; top: 100%; right: 0; width: max-content; max-width: 240px; padding: 8px 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 10px; visibility: hidden; opacity: 0; transition: opacity .2s; z-index: 2; }
+.cv-contact:hover .cv-hint, .cv-contact:focus-within .cv-hint { visibility: visible; opacity: 1; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 17px; font-size: 11px; margin-top: 24px; }
+.plate { margin: 0; position: relative; }
+.plate svg { width: 100%; display: block; overflow: visible; }
+.bars rect { transform-box: fill-box; transform-origin: bottom; transition: transform .65s cubic-bezier(.2,.8,.2,1); }
+.plate:hover .bars rect:nth-child(odd) { transform: scaleY(.65); }
+.plate:hover .bars rect:nth-child(even) { transform: scaleY(1.13); }
+.arcs { transition: transform .6s; transform-origin: 100px 220px; }
+.plate:hover .arcs { transform: rotate(-5deg); }
+.rule { height: 1px; background: var(--line); }
+.section { padding: 40px 0; display: grid; grid-template-columns: .55fr 1.45fr; gap: 35px; }
+.section h2, .publications h2, .research h2 { margin: 0; font: italic 500 18px/1.55 var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+.section h2 span, .research h2 span { background: var(--pale); padding: 8px 13px; display: inline-block; border-left: 4px solid var(--accent); }
+.copy p:first-child { margin-top: 0; }
+.copy p:last-child { margin-bottom: 0; }
+.copy a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.copy a:hover { text-decoration-color: currentColor; }
+.publications { background: var(--slate); color: #f5f3ed; padding: 40px 6%; display: grid; grid-template-columns: .55fr 1.45fr; gap: 35px; }
+.publications .dash { background: var(--aqua); }
+.papers { min-width: 0; max-height: min(460px, 65svh); overflow-y: auto; padding: 4px 16px 4px 4px; scrollbar-gutter: stable; scrollbar-color: var(--aqua) var(--slate); }
+.papers:focus-visible { outline: 2px solid var(--aqua); outline-offset: 6px; }
+.papers::-webkit-scrollbar { width: 8px; }
+.papers::-webkit-scrollbar-track { background: var(--slate); }
+.papers::-webkit-scrollbar-thumb { background: var(--aqua); }
+@media print { .papers { max-height: none; overflow: visible; } }
+.pub { border-bottom: 1px solid #f3f1eb55; padding: 13px 0; }
+.pub:first-child { padding-top: 0; }
+.pub:last-child { border: 0; }
+.pub .publication-main { display: grid; grid-template-columns: 45px 1fr 20px; gap: 12px; align-items: baseline; }
+.pub .publication-main:hover .paper-title { text-decoration: underline; text-underline-offset: 4px; }
+.publication-resources { margin: 8px 32px 0 57px; }
+.publication-resources a { font-size: 10px; text-decoration: underline; text-underline-offset: 4px; }
+.year { font: italic 12px var(--mono); color: inherit; opacity: .8; }
+.paper-title { font-size: 14px; font-weight: 400; line-height: 1.6; margin: 0; }
+.meta { font-size: 10px; opacity: .9; line-height: 1.6; margin-top: 5px; }
+.meta strong { font-weight: 700; }
+.research { padding: 38px 0; }
+.research h2 { display: flex; align-items: center; gap: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.tile { border: 1px solid var(--line); padding: 20px; transition: background .25s, border-color .25s; }
+.tile:hover, .tile:focus-within { background: var(--pale); border-color: var(--accent); }
+.tile svg { width: 100%; height: 100px; color: var(--accent); }
+.tile h3 { font: italic 500 14px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 12px 0; }
+.tile p { font-size: 12px; margin: 0; line-height: 1.7; }
+.skip-link { position: absolute; top: -100px; left: 20px; z-index: 10; padding: 10px 20px; background: var(--ink); color: var(--paper); }
+.skip-link:focus { top: 10px; }
+.article-page { width: 88%; max-width: 880px; margin: auto; min-height: 65vh; padding: 55px 0; }
+.article-page h1 { font: 400 clamp(36px, 5vw, 65px)/1.1 'Libre Caslon Display', Georgia, serif; }
+.article-page .eyebrow { margin-top: 40px; }
+.article-page .social-links { display: flex; flex-wrap: wrap; gap: 24px; }
+.article-page .text-link { text-decoration: underline; text-underline-offset: 5px; }
+.article-content { margin-top: 35px; }
+.article-content img { max-width: 100%; }
+@container (max-width: 1000px) {
+  .tile { padding: 16px 12px; }
+  .tile h3 { font-size: 12px; letter-spacing: .04em; overflow-wrap: anywhere; }
 }
-
-// Other text
-body,
-td,
-th,
-tr,
-
-// Background
-body {
-  background-color: #b9b9b9;
-  color: #000000;
-  font-family: "Noto Sans", sans-serif;
-  font-size: 13px;
-  font-display: auto;
-
-  
+@container (max-width: 680px) {
+  .interests-content { grid-template-columns: 1fr; gap: 22px; }
+  .hero, .section, .publications { grid-template-columns: 1fr; gap: 22px; }
+  .hero { padding: 36px 0 22px; }
+  .hero h1 { font-size: 52px; }
+  .tiles { grid-template-columns: 1fr; }
+  .mast { min-height: 60px; align-items: flex-start; }
+  nav { gap: 10px 18px; font-size: 10px; }
+  .portrait { justify-self: start; max-width: 300px; }
+  .publication-resources { margin-left: 44px; }
+  .section, .publications, .research { padding-top: 28px; padding-bottom: 28px; }
+  .plate { width: 100%; max-width: 350px; }
+  .research h2 { font-size: 15px; }
+  .pub .publication-main { grid-template-columns: 35px 1fr 14px; gap: 9px; }
 }
-
-.corner-image {
-  position: fixed;
-  bottom: 0px;
-  right: 0px;
-  width: 1000px;       // or whatever size you want
-  opacity: 0.2;        // optional, fade it a bit
-  pointer-events: none; // optional, so it doesn't interfere with mouse clicks
-  z-index: 10;         // make sure it floats above bg
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .plate:hover .bars rect, .plate:hover .arcs { transform: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
-
-// Main body text
-p {
-  font-family: "Noto Sans", sans-serif;
-  font-size: 13px;
-  font-display: auto;
-  
-}
-
-// Bold text
-b {
-  font-family: "Noto Sans", sans-serif;
-  font-size: 13px;
-  font-display: auto;
-}
-
-// Title text
-main {
-  font-family: "Inconsolata", monospace;
-  font-size: 36px;
-  font-weight: normal;
-  font-display: auto;
-  text-align: center;
-  padding: 0px;
-  margin-block-start: 14px;
-  margin-block-end: 14px;
-  margin-left: 0px;
-  margin-right: 0px;
-}
-
-// Subsec text
-sub-sec {
-  font-family: "Inconsolata", monospace;
-  font-size: 36px;
-  font-display: auto;
-  font-weight: normal;
-  padding: 0px;
-  margin: 0px;
-  display:inline; 
-}
-
-// Paper title text
-paper-title {
-  font-family: "Noto Sans", sans-serif;
-  font-size: 20px;
-  font-display: auto;
-  font-weight: normal;
-  padding: 0px;
-  margin: 0px;
-  display:inline; 
-}
-
-// Subsec lines
-.subsec-hr {
-  border: 1.8px dashed black;
-}
-
-// -------------------
-// Scrollbar styling
-
-#scroll {
-  white-space: normal;
-  position: absolute;
-}
-
-#oScroll {
-  margin: 0;
-  padding: 0;
-  position: relative;
-  height: 280px;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-/* Custom scrollbar styling */
-#oScroll::-webkit-scrollbar {
-  width: 10px; /* Width of the scrollbar */
-}
-
-#oScroll::-webkit-scrollbar-track {
-  background: #f1f1f1; /* Color of the track */
-  border-radius: 10px; /* Rounded corners for the track */
-}
-
-#oScroll::-webkit-scrollbar-thumb {
-  background: #888; /* Color of the scrollbar thumb */
-  border-radius: 10px; /* Rounded corners for the thumb */
-}
-
-#oScroll::-webkit-scrollbar-thumb:hover {
-  background: #555555; /* Color of the scrollbar thumb on hover */
-}
-
-// -------------------

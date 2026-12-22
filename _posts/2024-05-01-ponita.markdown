@@ -1,5 +1,6 @@
 ---
 layout: post
+display_venue: "ICLR"
 title:  "Fast, Expressive SE(N) Equivariant Networks through Weight-Sharing in Position-Orientation Space"
 date:   2024-05-01 23:59:59 +00:00
 # image: /images/conformalbbox2.jpg
