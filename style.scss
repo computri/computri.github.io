@@ -19,7 +19,7 @@ button, summary { cursor: pointer; }
 a { text-decoration: none; transition: color .2s; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 ::selection { background: var(--pale); color: var(--ink); }
-.site { max-width: 1180px; margin: auto; background: var(--paper); container-type: inline-size; }
+.site { width: 100%; background: var(--paper); container-type: inline-size; }
 .inner { padding: 0 6%; }
 .sticky-header { position: sticky; top: 0; z-index: 5; background: var(--paper); }
 .label, nav, .meta, summary, .contact-links {
