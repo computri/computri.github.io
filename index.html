@@ -50,6 +50,7 @@ layout: default
   </section>
 </div>
 <section class="publications" id="publications" aria-labelledby="publications-title">
+  <div class="inner publications-content">
   <h2 id="publications-title">02 / Publications<span class="dash" aria-hidden="true"></span></h2>
   <div class="papers" tabindex="0" role="region" aria-label="Scrollable publication list">
     {% for post in site.posts %}{% if post.categories contains 'research' %}
@@ -62,6 +63,7 @@ layout: default
       {% if post.code %}<div class="publication-resources"><a class="label" href="{{ post.code }}">Code</a></div>{% endif %}
     </article>
     {% endif %}{% endfor %}
+  </div>
   </div>
 </section>
 <div class="inner">
